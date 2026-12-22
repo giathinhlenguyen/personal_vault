@@ -1,7 +1,9 @@
 # Personal Vault
 
-# Termial Alias
+## Termial Alias
+
   copy window_profile.ps1 to $PROFILE
 
-# Termial configuration
+## Termial configuration
+
   Copy terminal_settings.json to Terminal's settings.json
