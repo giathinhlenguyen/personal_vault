@@ -1,0 +1,29 @@
+# term screen-256color-bce
+term xterm-256color
+hardstatus alwayslastline
+hardstatus string '%{= kG}[ %{G}%S %{g} ][%= %{=kw}%?%-Lw%?%{r}(%{W}%n*%f%t%?(%u)%?%{r})%{w}%?%+Lw%?%?%= %{g}][%{B}%Y-%m-%d %{W}%c %{g}]'
+vbell off      # Turn off visual bell
+altscreen on   # Alternative screen - The original screen 
+               #     is restored after you leave VIM, man, ...
+deflogin off   # See the manpage for more info
+
+attrcolor b ".I"
+
+# WT add: 140923 
+defscrollback 200000 
+# Start at window 1
+copy vi
+bind p paste
+bind c screen 1
+bind ^c screen 1
+bind 0 select 10
+screen 1
+termcapinfo * ti@:te@
+
+#WT add: Binding F5, F6 keys
+#bindkey -k k5 prev
+#bindkey -k k6 next
+bindkey "^[[1;5D" focus left
+bindkey "^[[1;5C" focus right
+bindkey "^[[1;5A" focus up
+bindkey "^[[1;5B" focus down

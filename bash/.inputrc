@@ -1,0 +1,34 @@
+# GNU Readline configuration for Bash and other readline clients.
+set editing-mode emacs
+set match-hidden-files off
+set page-completions off
+set completion-query-items 350
+set completion-ignore-case on
+set colored-stats on
+set enable-bracketed-paste on
+set history-size -1
+set menu-complete-display-prefix on
+set colored-completion-prefix on
+set show-all-if-ambiguous on
+
+# Completion and history navigation.
+TAB: menu-complete
+"\C-k": history-search-backward
+"\C-j": history-search-forward
+"\e[A": history-search-backward
+"\e[B": history-search-forward
+"\e[C": forward-char
+"\e[D": backward-char
+"\C-xf": glob-complete-word
+"\C-x*": glob-expand-word
+"\C-xg": glob-list-expansions
+"\e[1;3D": backward-word
+"\e[1;3C": forward-word
+"\e[5D": backward-word
+"\e[5C": forward-word
+
+# Insert commands into the prompt; Bash expands $USER when they are executed.
+"\C-f": "source \"$WORK/01scripts/11_smart.sh\"\r"
+"zz": "cd .. && advanced_ls\r"
+"\C-l": "clear && advanced_ls\r"
+"\C-h": "cinema && clear && advanced_ls\r"
