@@ -24,24 +24,24 @@
   interactive = auto
   status = auto
 [alias]
-  rs = reset --hard
-  d = difftool
-  dc = difftool --cached
-  sl = stash list
-  sp = stash pop
-  st = status 
-  lg = log --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr) %Cblue<%an>%Creset' --abbrev-commit --date=relative --graph --decorate --max-count=10
-  ch = checkout -
-  wslog = log --ignore-space-at-eol -p -w -b
-  wsdiff = diff --ignore-space-at-eol -w -b --no-ext-diff
-  mt = mergetool
-  lc = diff --name-only --diff-filter=U --relative
-  pl = pull --rebase --autostash
+  reset-hard = reset --hard
+  diff-tool = difftool
+  diff-cached = difftool --cached
+  stash-list = stash list
+  stash-pop = stash pop
+  status = status
+  log-brief = log --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr) %Cblue<%an>%Creset' --abbrev-commit --date=relative --graph --decorate --max-count=10
+  checkout-prev = checkout -
+  log-space = log --ignore-space-at-eol -p -w -b
+  diff-space = diff --ignore-space-at-eol -w -b --no-ext-diff
+  merge-tool = mergetool
+  conflicts = diff --name-only --diff-filter=U --relative
+  pull-safe = pull --rebase --autostash
  # Shows unstaged changes in the stash (working directory vs. original HEAD)
-  stashw = !git difftool ${1:-stash@{0}}^ ${1:-stash@{0}} -- "$@"
+  stash-worktree = !git difftool ${1:-stash@{0}}^ ${1:-stash@{0}} -- "$@"
 
   # Shows staged changes in the stash (index vs. original HEAD)
-  stashi = !git difftool ${1:-stash@{0}}^ ${1:-stash@{0}^2} -- "$@"
+  stash-index = !git difftool ${1:-stash@{0}}^ ${1:-stash@{0}^2} -- "$@"
 [difftool]
 	prompt = false
 [apply]

@@ -28,7 +28,7 @@ TAB: menu-complete
 "\e[5C": forward-word
 
 # Insert commands into the prompt; Bash expands $USER when they are executed.
-"\C-f": "source \"$WORK/01scripts/11_smart.sh\"\r"
-"zz": "cd .. && advanced_ls\r"
-"\C-l": "clear && advanced_ls\r"
-"\C-h": "cinema && clear && advanced_ls\r"
+"\C-f": "source \"$SCRIPTS_HOME/pick_file.sh\"\r"
+"zz": "cd .. && listDir\r"
+"\C-l": "clear && listDir\r"
+"\C-h": "goWork && clear && listDir\r"

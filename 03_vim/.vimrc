@@ -231,24 +231,24 @@ nnoremap <leader>t :Tags<CR>
 nnoremap <C-s> :wa!<cr>
 inoremap <C-s> <esc>:wa!<cr>
 nnoremap <leader>cd :lcd %:h<CR>
-nnoremap <silent> <F1> :call SetCursorLine()<CR>
-nnoremap <s-s><s-v> :call SetFiletypeForSystemVerilog()<CR>
+nnoremap <silent> <F1> :call ToggleCursorGuide()<CR>
+nnoremap <s-s><s-v> :call ToggleSystemVerilogFiletype()<CR>
 nnoremap <s-t><s-s> :set syntax=transcript<CR>
 nnoremap <silent> <F2> :qa!<CR>
 nnoremap <silent> <F3> :q!<CR>
 nnoremap <silent> <F4> :BTags<CR>
-nnoremap <silent> <c-t> :call HorizontalTerminal()<CR>
-nnoremap <silent> <s-t> :call VerticalTerminal()<CR>
+nnoremap <silent> <c-t> :call OpenHorizontalTerminal()<CR>
+nnoremap <silent> <s-t> :call OpenVerticalTerminal()<CR>
 nnoremap <silent> <F5> :FloatermToggle<CR>
 tnoremap <silent> <F5> <C-\><C-n>:FloatermToggle<CR>
 nnoremap <F7> :echo expand('%:p')<CR>
 nnoremap <silent> <F8> :let _s=@/<bar>:%s/\s\+$//e<bar>:let @/=_s<bar><CR>
 nnoremap <silent> <F9>  <ESC>:TlistToggle<CR>
 nnoremap <silent> <F10> :set relativenumber<bar>:NERDTreeCWD<bar>:TlistOpen<bar>wincmd h<CR>
-nnoremap <leader>. :call MoveToNextTab()<CR>
-nnoremap <leader>, :call MoveToPrevTab()<CR>
+nnoremap <leader>. :call MoveWindowToNextTab()<CR>
+nnoremap <leader>, :call MoveWindowToPreviousTab()<CR>
 nnoremap <space> za
-nnoremap <silent> <c-p> :call QuickDVnavigation()<CR>
+nnoremap <silent> <c-p> :call OpenDvFiles()<CR>
 nnoremap <s-l> 10z<right>
 nnoremap <s-h> 10z<left>
 nnoremap <silent> no :noh<CR>
@@ -258,11 +258,11 @@ nnoremap <silent> . :tabn<CR>
 nnoremap <silent> , :tabp<CR>
 nnoremap <silent> <tab> :tabn<CR>
 nnoremap <silent> <s-tab> :tabp<CR>
-nnoremap <silent> <leader>re :call SetNu() <CR>
-nnoremap <silent> zz :call SetAutoFold()<CR>
+nnoremap <silent> <leader>re :call CycleLineNumbers() <CR>
+nnoremap <silent> zz :call ToggleFoldLevel()<CR>
 nnoremap <silent> fg      :tabe <cfile><CR><c-w>x<c-w>w
 nnoremap <silent> fv      :vsplit<CR>gf
-nnoremap <silent> <leader>mm <ESC>:call SetMouse()<CR>
+nnoremap <silent> <leader>mm <ESC>:call ToggleMouse()<CR>
 "nnoremap * *N
 "nnoremap # #N
 nnoremap <silent> gr yiw:Rg <c-r>"<CR>
@@ -272,7 +272,7 @@ nnoremap <silent> fl1 :set foldlevel=1<CR>
 nnoremap <silent> fl2 :set foldlevel=2<CR>
 nnoremap <silent> fl3 :set foldlevel=3<CR>
 nnoremap <silent> fl4 :set foldlevel=4<CR>
-nnoremap <silent> <leader>wd :call ToggleWrap()<CR>
+nnoremap <silent> <leader>wd :call ToggleLineWrap()<CR>
 nnoremap <silent> tt :Tags<CR>
 nnoremap <silent> te :tabe<CR>
 nnoremap <silent> ss :split<CR><C-w>w
@@ -280,12 +280,12 @@ nnoremap <silent> sv :vsplit<CR>
 nnoremap < <c-w>5<
 nnoremap > <c-w>5>
 nnoremap <s-w> 5w
-nnoremap <expr> j MoveToNextLine()
-nnoremap <expr> k MoveToPreviousLine()
+nnoremap <expr> j MoveDisplayDown()
+nnoremap <expr> k MoveDisplayUp()
 "Insert mode f_key"
 "inoremap <silent> stp stp xA, xB, [sp, #-16]!
 "inoremap <silent> ldp ldp xA, xB, [sp], #16
-inoremap <silent> <F1> <ESC>:call SetCursorLine()<CR>i
+inoremap <silent> <F1> <ESC>:call ToggleCursorGuide()<CR>i
 inoremap <silent> <F2> <ESC>:qa!<CR>
 inoremap <silent> <F3> <ESC>:q!<CR>
 inoremap <silent> <F4> <ESC>:wa <bar> :BTags<CR>
@@ -358,14 +358,14 @@ tnoremap <silent> <c-w><ESC> <c-w><s-n>
 
 let g:is_vertical_terminal=0
 let g:is_horizontal_terminal=0
-function VerticalTerminal()
+function! OpenVerticalTerminal()
   let g:is_vertical_terminal=1
   let g:is_horizontal_terminal=0
   set termwinsize=""
   execute "vertical botright terminal"
   set ft=vim
 endfunc
-function HorizontalTerminal()
+function! OpenHorizontalTerminal()
   let g:is_vertical_terminal=0
   let g:is_horizontal_terminal=1
   set termwinsize=13x0
@@ -374,14 +374,14 @@ function HorizontalTerminal()
   set winfixheight
   set winfixwidth
 endfunction
-cnoreabbrev <expr> vt getcmdtype() == ":" && getcmdline() == 'vt' ? 'call VerticalTerminal()' : 'vt'
-cnoreabbrev <expr> ht getcmdtype() == ":" && getcmdline() == 'ht' ? 'call HorizontalTerminal()' : 'ht'
+cnoreabbrev <expr> vt getcmdtype() == ":" && getcmdline() == 'vt' ? 'call OpenVerticalTerminal()' : 'vt'
+cnoreabbrev <expr> ht getcmdtype() == ":" && getcmdline() == 'ht' ? 'call OpenHorizontalTerminal()' : 'ht'
 cnoreabbrev <expr> vd getcmdtype() == ":" && getcmdline() == 'vd' ? 'vert diffsplit' : 'vd'
 
 
 autocmd WinEnter    * setlocal cursorline cursorcolumn
 autocmd WinLeave    * setlocal nocursorline nocursorcolumn
-autocmd BufWinEnter * call SetCursorLine()
+autocmd BufWinEnter * call ToggleCursorGuide()
 "autocmd BufEnter    * if winnr('$') == 1 && exists('b:NERDTree') && b:NERDTree.isTabTree() | quit | endif
 "autocmd BufEnter    * if tabpagenr('$') == 1 && winnr('$') == 1 && exists('b:NERDTree') && b:NERDTree.isTabTree() | quit | endif
 "autocmd BufWinEnter * if getcmdwintype() == '' | silent NERDTreeMirror | endif
@@ -421,8 +421,8 @@ autocmd Filetype unite          nnoremap <ESC> <Plug>(unite_exit)
 "Auto detect filetype
 
 au BufNewFile,BufRead,BufReadPost *json                       set foldmethod=syntax
-au BufNewFile,BufRead,BufReadPost *epy                                              call SystemVerilog()
-au BufNewFile,BufRead,BufReadPost *.sv.bk,*.svh.bk,*.sv,*.svh,*.v,*.V                   call SystemVerilog()
+au BufNewFile,BufRead,BufReadPost *epy                                              call SetSystemVerilogFiletype()
+au BufNewFile,BufRead,BufReadPost *.sv.bk,*.svh.bk,*.sv,*.svh,*.v,*.V                   call SetSystemVerilogFiletype()
 augroup thinhl_python_indent
   autocmd!
   autocmd FileType python setlocal expandtab tabstop=2 softtabstop=2 shiftwidth=2
@@ -434,7 +434,7 @@ au BufNewFile,BufRead,BufReadPost *.sh                                          
 au BufNewFile,BufRead,BufReadPost *.c,*.cpp,*.h,*.rdl                                         set  filetype=cpp
 au BufNewFile,BufRead,BufReadPost *.lst,*.s,*.S,*.disass,*.disass.gz                    set  filetype=arm
 au BufNewFile,BufRead,BufReadPost *.inc,*.src,*.knobs,*.knobsrc,*.dis,*.map,*.tbt       set  filetype=asm
-au BufNewFile,BufRead,BufReadPost *.knobs,*.knobsrc                                     call Knobs()
+au BufNewFile,BufRead,BufReadPost *.knobs,*.knobsrc                                     call SetAssemblyFiletype()
 au BufNewFile,BufRead,BufReadPost *.pl,*.cfg                                            set  filetype=perl
 au BufNewFile,BufRead,BufReadPost *.tcl,*.pt                                            set  filetype=tcl
 au BufNewFile,BufRead,BufReadPost *.result                                              set  filetype=vim
@@ -442,8 +442,8 @@ au BufNewFile,BufRead,BufReadPost *.vhd                                         
 au BufNewFile,BufRead,BufReadPost *.html                                                set  filetype=html
 au BufNewFile,BufRead,BufReadPost Makefile,*.make                                       set  filetype=make
 au BufNewFile,BufRead,BufReadPost *.log                                                 set  filetype=log
-au BufNewFile,BufRead,BufReadPost *.tlist                                               call Knobs()
-au BufNewFile,BufRead,BufReadPost *.regr                                                call Knobs()
+au BufNewFile,BufRead,BufReadPost *.tlist                                               call SetAssemblyFiletype()
+au BufNewFile,BufRead,BufReadPost *.regr                                                call SetAssemblyFiletype()
 au BufNewFile,BufRead,BufReadPost taglist                                               set  number foldlevel=1
 au BufNewFile,BufRead,BufReadPost *.note                                                set  filetype=bash
 
@@ -451,12 +451,12 @@ au BufReadPost *lister*                                    set syntax=lister
 au BufReadPost *.log*                                      set syntax=transcript
 au BufReadPost *.trace                                     set syntax=trace
 
-function! Knobs()
+function! SetAssemblyFiletype()
   set filetype=asm
   xnoremap # :norm 0i<C-r>=Comment_2<CR><CR>
 endfunction
 
-function! SystemVerilog()
+function! SetSystemVerilogFiletype()
   set syntax=verilog_systemverilog
   set filetype=verilog_systemverilog
   set foldmethod=syntax
@@ -464,7 +464,7 @@ function! SystemVerilog()
   call rainbow_main#load()
 endfunction
 
-function! ToggleWrap()
+function! ToggleLineWrap()
   if !&wrap
     set wrap
     set whichwrap+=h,l
@@ -475,7 +475,7 @@ function! ToggleWrap()
 endfunction
 
 let g:enable_mouse = 0
-function! SetMouse()
+function! ToggleMouse()
   if g:enable_mouse ==0
     set mouse=a
     echo 'Enable Mouse'
@@ -488,7 +488,7 @@ function! SetMouse()
 endfunction
 
 let g:mcl = 1
-function! SetCursorLine()
+function! ToggleCursorGuide()
 if g:mcl == 1
   set cursorline
   set cursorcolumn
@@ -501,7 +501,7 @@ endif
 endfunction
 
 let g:autofold=0
-function! SetAutoFold()
+function! ToggleFoldLevel()
     if g:autofold==0
         set foldlevel=99
         let g:autofold=1
@@ -513,20 +513,20 @@ endfunction
 
 
 let g:is_verilog_systemverilog = 0
-function! SetFiletypeForSystemVerilog()
+function! ToggleSystemVerilogFiletype()
   if g:is_verilog_systemverilog == 1
     set filetype=systemverilog
   call rainbow_main#load()
     let g:is_verilog_systemverilog = 0
   else
-    call SystemVerilog()
+    call SetSystemVerilogFiletype()
     let g:is_verilog_systemverilog = 1
   endif
 endfunction
 
 let g:set_number = 1
 let g:set_relative = 1
-function! SetNu()
+function! CycleLineNumbers()
   if g:set_number == 0
     set norelativenumber number
     let g:set_number = 1
@@ -561,7 +561,7 @@ function Tapi_Open(bufnum, arglist)
         execute "edit" a:arglist[0]
     endif
 endfunc
-function MoveToPrevTab()
+function! MoveWindowToPreviousTab()
   "there is only one window
   if tabpagenr('$') == 1 && winnr('$') == 1
     return
@@ -583,7 +583,7 @@ function MoveToPrevTab()
   exe "b".l:cur_buf
 endfunc
 
-function MoveToNextTab()
+function! MoveWindowToNextTab()
   "there is only one window
   if tabpagenr('$') == 1 && winnr('$') == 1
     return
@@ -606,7 +606,7 @@ function MoveToNextTab()
 endfunc
 
 let g:scroll_down = 1
-function! MoveToNextLine()
+function! MoveDisplayDown()
     if strpart(getline('.'), col('.')) =~ '^\s*$'
         let g:scroll_down = 1
         return "\<CR>"
@@ -616,7 +616,7 @@ function! MoveToNextLine()
     endif
 endfunction
 
-function! MoveToPreviousLine()
+function! MoveDisplayUp()
     if g:scroll_down
         return "k"
     else
@@ -629,18 +629,18 @@ nmap ga <Plug>(EasyAlign)
 
 " ---------------------------------------------------------------------------
 " Project paths and personal configuration files
-" Bash owns PROJECTS_ROOT, PROJECT_SCRIPTS_DIR and AVP_ROOT. Vim only
+" Bash owns PROJECTS_HOME, SCRIPTS_HOME and AVP_HOME. Vim only
 " consumes them; set or change their values in ~/.bashrc, never here.
 " ---------------------------------------------------------------------------
-let g:projects_root = exists('$PROJECTS_ROOT') ? $PROJECTS_ROOT : ''
-let g:project_scripts_dir = exists('$PROJECT_SCRIPTS_DIR') ? $PROJECT_SCRIPTS_DIR : ''
+let g:projects_home = exists('$PROJECTS_HOME') ? $PROJECTS_HOME : ''
+let g:scripts_home = exists('$SCRIPTS_HOME') ? $SCRIPTS_HOME : ''
 let g:personal_paths = {
       \ 'bashrc': expand('~/.bashrc'),
       \ 'inputrc': expand('~/.inputrc'),
       \ 'screenrc': expand('~/.screenrc'),
       \ 'gitconfig': expand('~/.gitconfig'),
       \ 'ctags': expand('~/.ctags'),
-      \ 'template': expand('~/.vim/templates/template.md'),
+      \ 'template': expand('~/.vim/01_templates/template.md'),
       \ }
 
 function! s:OpenFiles(directory) abort
@@ -652,10 +652,10 @@ function! s:OpenFiles(directory) abort
 endfunction
 
 function! s:AvpRoot() abort
-  if exists('$AVP_ROOT') && isdirectory($AVP_ROOT)
-    return $AVP_ROOT
+  if exists('$AVP_HOME') && isdirectory($AVP_HOME)
+    return $AVP_HOME
   endif
-  echoerr 'AVP_ROOT is not set to a valid directory'
+  echoerr 'AVP_HOME is not set to a valid directory'
   return ''
 endfunction
 
@@ -677,7 +677,7 @@ endfunction
 
 let g:main_dir = getcwd()
 let g:my_current_path = getcwd()
-function QuickDVnavigation()
+function! OpenDvFiles()
   let g:my_current_path = system('pwd')
   let g:my_current_path = substitute(g:my_current_path, '\n', '', '')
   if stridx(g:my_current_path, 'dv/lib/Subsystems') >=0
@@ -698,7 +698,7 @@ function QuickDVnavigation()
 endfunction
 
 
-function! Svcpu_thinhl_f()
+function! s:OpenSvCpuFiles()
   let g:my_current_path = system('pwd')
   let g:my_current_path = substitute(g:my_current_path, '\n', '', '')
   if ((stridx(g:my_current_path, 'domino_fe') != -1) ||
@@ -712,27 +712,27 @@ function! Svcpu_thinhl_f()
   execute "Files ".g:main_dir."/dv/lib/Subsystems/cpu/sv"
 endfunction
 
-function! Armavp_thinhl_f()
+function! s:OpenAvpRootFiles()
   call s:OpenAvpFiles('')
 endfunction
 
-function! Spyavp_thinhl_f()
+function! s:OpenAvpSpyFiles()
   call s:OpenAvpFiles('/spy')
 endfunction
 
-function! Avpcfg_thinhl_f()
+function! s:OpenAvpConfigFiles()
   call s:OpenAvpFiles('/cfg')
 endfunction
 
-function! Avptools_thinhl_f()
+function! s:OpenAvpToolFiles()
   call s:OpenAvpFiles('/lib/python3/ampere/avptools')
 endfunction
 
-function! Cavp_thinhl_f()
+function! s:OpenAvpCFiles()
   call s:OpenAvpFiles('/c')
 endfunction
 
-function! Svmtx_thinhl_f()
+function! s:OpenSvMatrixFiles()
   let g:my_current_path = system('pwd')
   let g:my_current_path = substitute(g:my_current_path, '\n', '', '')
   if ((stridx(g:my_current_path, 'domino_fe') != -1) ||
@@ -746,7 +746,7 @@ function! Svmtx_thinhl_f()
   execute "Files ".g:main_dir."/dv/lib/Subsystems/matrix"
 endfunction
 
-function! Svccm4_thinhl_f()
+function! s:OpenSvCcm4Files()
   let g:my_current_path = system('pwd')
   let g:my_current_path = substitute(g:my_current_path, '\n', '', '')
   if ((stridx(g:my_current_path, 'domino_fe') != -1) ||
@@ -760,7 +760,7 @@ function! Svccm4_thinhl_f()
   execute "Files ".g:main_dir."/dv/lib/Subsystems/ccm4/sv"
 endfunction
 
-function! Svpqt_thinhl_f()
+function! s:OpenSvPxtFiles()
   let g:my_current_path = system('pwd')
   let g:my_current_path = substitute(g:my_current_path, '\n', '', '')
   if ((stridx(g:my_current_path, 'domino_fe') != -1) ||
@@ -774,7 +774,7 @@ function! Svpqt_thinhl_f()
   execute "Files ".g:main_dir."/dv/lib/Subsystems/pxt/sv"
 endfunction
 
-function! VlconfigThinhl(bang)
+function! s:OpenVlconfig(bang)
   let g:my_current_path = system('pwd')
   let g:saved_my_current_path = g:my_current_path
   let g:my_current_path = substitute(g:my_current_path, '\n', '', '')
@@ -798,29 +798,29 @@ function! VlconfigThinhl(bang)
   execute "cd ".g:saved_my_current_path
 endfunction
 
-function! MyScripts_thinhl_f()
-  call s:OpenFiles(g:project_scripts_dir)
+function! s:OpenScripts()
+  call s:OpenFiles(g:scripts_home)
 endfunction
-command! -bang MyScripts     call MyScripts_thinhl_f(<bang>)
-command! -bang Py4           call Python(4)
-command! -bang Py2           call Python(2)
-command! -bang Myv           call Myv(<bang>0)
-command! -bang MyScreen      call MyScreen(<bang>0)
-command! -bang MyGit         call s:EditPersonalFile('gitconfig', <bang>0)
-command! -bang MyCtags       call s:EditPersonalFile('ctags', <bang>0)
-command! -bang Bashrc        call Bashrc(<bang>0)
-command! -bang Inputrc       call Inputrc(<bang>0)
+command! OpenScripts     call <SID>OpenScripts()
+command! PythonIndent4  call <SID>SetPythonIndent(4)
+command! PythonIndent2  call <SID>SetPythonIndent(2)
+command! -bang EditVimConfig call <SID>OpenVimConfig(<bang>0)
+command! -bang EditScreenConfig call <SID>OpenScreenConfig(<bang>0)
+command! -bang EditGitConfig call <SID>EditPersonalFile('gitconfig', <bang>0)
+command! -bang EditCtagsConfig call <SID>EditPersonalFile('ctags', <bang>0)
+command! -bang EditBashConfig call <SID>OpenBashConfig(<bang>0)
+command! EditInputConfig call <SID>OpenInputConfig()
 
-function! Inputrc()
+function! s:OpenInputConfig()
   call s:EditPersonalFile('inputrc', 0)
 endfunction
-function! Bashrc(bang)
+function! s:OpenBashConfig(bang)
   call s:EditPersonalFile('bashrc', a:bang)
 endfunction
-function! MyScreen(bang)
+function! s:OpenScreenConfig(bang)
   call s:EditPersonalFile('screenrc', a:bang)
 endfunction
-function! Myv(bang)
+function! s:OpenVimConfig(bang)
   if a:bang
     exec "split $MYVIMRC"
   else
@@ -828,7 +828,7 @@ function! Myv(bang)
   endif
 endfunction
 
-function! Python(indent_level)
+function! s:SetPythonIndent(indent_level)
   setlocal foldlevel=99
   setlocal filetype=python
   setlocal expandtab
@@ -851,11 +851,11 @@ if has("autocmd")
 " This unmaps a key sequence when the filetype is 'float'
 endif
 
-function! FormatOutput(cmd)
+function! s:FormatLines(cmd)
   execute a:cmd . " | !tr ' ' '\n'"
 endfunction
 
-command! -nargs=+ FormatCommand call FormatOutput(<q-args>)"
+command! -nargs=+ FormatLines call <SID>FormatLines(<q-args>)"
 
 function! EditAllNonTerminal(bang) abort
   if a:bang

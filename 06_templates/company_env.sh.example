@@ -1,0 +1,18 @@
+# Copy this file to ~/.config/personal-vault/company_env.sh.
+# Keep the copied file outside the vault: it can contain company-specific paths.
+
+# Project and tool locations supplied by the company.
+# export PROJECTS_HOME="$HOME/projects"
+# export SQ_WORK_HOME="/path/to/sq/work"
+# export AVP_HOME="/path/to/avp"
+# export ISS_HOME="/path/to/iss"
+# export ACS_HOME="/path/to/acs"
+# export MSC_COVERAGE_HOME="/path/to/coverage"
+
+# Relative paths below a project root. They support the retained DV shortcuts.
+# cpu_dv_dir="dv/env/Subsystems/cpu"
+# cpu_tb_dir="dv/env/Subsystems/cpu/tb"
+# cpu_sv_dir="dv/lib/Subsystems/cpu/sv"
+
+# Source the company-approved environment setup when required.
+# source /path/to/company/setup.sh

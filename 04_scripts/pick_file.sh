@@ -40,36 +40,34 @@ fi
 #fi
 
 
-tmp_fzf_thinhl_output=$(find . | fzf --expect enter,ctrl-v,ctrl-f --reverse --height 80% --preview 'exa --icons --grid --classify --color=always --sort=Name --group-directories-first -TL=1 $(dirname {})' --preview-window=right:40% --height 80%)
-#key_press=$(head -n1 <<< echo $tmp_fzf_thinhl_output | awk '{print $1;}')
-key_press=$(echo $tmp_fzf_thinhl_output | awk '{print $1;}')
-path_to_file=$(echo $tmp_fzf_thinhl_output | awk '{print $2;}')
-#path_to_file=$(head -n1 <<< echo $tmp_fzf_thinhl_output | awk '{print $2;}')
-file_name=$(echo $path_to_file | awk -F'/' '{print $NF}')
-parrent_dir=$(dirname $path_to_file)
-case "$key_press" in
+picker_output=$(find . | fzf --expect enter,ctrl-v,ctrl-f --reverse --height 80% --preview 'eza --icons --grid --classify --color=always --sort=Name --group-directories-first -TL=1 $(dirname {})' --preview-window=right:40% --height 80%)
+key_name=$(echo "$picker_output" | awk '{print $1;}')
+selected_path=$(echo "$picker_output" | awk '{print $2;}')
+file_name=$(basename "$selected_path")
+parent_dir=$(dirname "$selected_path")
+case "$key_name" in
   enter)
-    if [ -d "$path_to_file" ]; then
-      cd "$path_to_file"
+    if [ -d "$selected_path" ]; then
+      cd "$selected_path"
       exa --icons --color=always --sort=Name --group-directories-first -lg
     else
-      cd "$parrent_dir"
+      cd "$parent_dir"
       exa --icons --color=always --sort=Name --group-directories-first -lg | grep --color=always -e "^" -e "$file_name"
-      drop "$file_name"
+      openVim "$file_name"
     fi
   ;;
   ctrl-f)
-    if [ -d "$path_to_file" ]; then
-      cd "$path_to_file"
+    if [ -d "$selected_path" ]; then
+      cd "$selected_path"
       exa --icons --color=always --sort=Name --group-directories-first -lg
     else 
-      cd "$parrent_dir"
+      cd "$parent_dir"
       exa --icons --color=always --sort=Name --group-directories-first -lg | grep --color=always -e "^" -e "$file_name"
     fi
   ;;
   ctrl-v)
-    echo $parrent_dir $file_name
-    tree -fL 1  --dirsfirst $parrent_dir | grep --color=always -e "^" -e "$file_name"
-    drop "$parrent_dir/$file_name"
+    echo "$parent_dir" "$file_name"
+    tree -fL 1 --dirsfirst "$parent_dir" | grep --color=always -e "^" -e "$file_name"
+    openVim "$parent_dir/$file_name"
   ;;
 esac

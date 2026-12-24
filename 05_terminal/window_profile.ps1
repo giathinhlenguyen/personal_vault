@@ -1,4 +1,4 @@
-  function Copy-ServerToLocal {
+  function Copy-FromServer {
       param(
           [Parameter(Mandatory)]
           [string]$RemotePath
@@ -8,10 +8,10 @@
       scp -r "${server}:$RemotePath" .
   }
 
-  Set-Alias topc Copy-ServerToLocal
+  Set-Alias copy_from_server Copy-FromServer
 
   
-  function Copy-LocalToServer {
+  function Copy-ToServer {
       param(
           [Parameter(Mandatory)]
           [string]$LocalPath,
@@ -23,9 +23,9 @@
       scp $LocalPath "${server}:$RemoteDirectory/"
   }
 
-  Set-Alias toserver Copy-LocalToServer
+  Set-Alias copy_to_server Copy-ToServer
 
-  function SshConnect {
+  function Connect-Server {
     ssh thinhl@den-glogxp-0036.amperecomputing.com -X
   }
-  Set-Alias connect SshConnect
+  Set-Alias connect_server Connect-Server

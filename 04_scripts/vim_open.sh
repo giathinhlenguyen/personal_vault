@@ -2,7 +2,7 @@
 
 usage() {
     cat <<'EOF'
-Usage: drop [-r servername] [-w window] FILE
+Usage: vim_open [-r SERVER] [-w WINDOW] FILE
 
 Open FILE in Vim.  When a Vim server is available, -w selects its window.
 
@@ -15,7 +15,7 @@ EOF
 }
 
 die() {
-    printf 'drop: %s\n' "$*" >&2
+    printf 'vim_open: %s\n' "$*" >&2
     exit 2
 }
 
@@ -35,55 +35,55 @@ vim_string_escape() {
 }
 
 open_server() {
-    local servername=$1
-    local filename=$2
-    local window=$3
+    local server_name=$1
+    local file_path=$2
+    local window_num=$3
 
-    if [[ -z $window ]]; then
-        vim --servername "$servername" --remote "$filename"
+    if [[ -z $window_num ]]; then
+        vim --servername "$server_name" --remote "$file_path"
         return
     fi
 
     # Use fnameescape() inside Vim so spaces and Vim command characters in a
     # filename cannot change the command sent to the server.
-    local escaped_filename
-    escaped_filename=$(vim_string_escape "$filename")
-    vim --servername "$servername" --remote-send \
-        "<C-\\><C-N>${window}<C-W>w:execute 'edit ' . fnameescape('${escaped_filename}')<CR>"
+    local escaped_path
+    escaped_path=$(vim_string_escape "$file_path")
+    vim --servername "$server_name" --remote-send \
+        "<C-\\><C-N>${window_num}<C-W>w:execute 'edit ' . fnameescape('${escaped_path}')<CR>"
 }
 
 open_tapi() {
-    local filename=$1
-    local window=$2
-    local escaped_filename
-    escaped_filename=$(json_escape "$filename")
+    local file_path=$1
+    local window_num=$2
+    local escaped_path
+    escaped_path=$(json_escape "$file_path")
 
-    if [[ -n $window ]]; then
-        printf '\e]51;["call","Tapi_Open",["%s",%s]]\a' "$escaped_filename" "$window"
+    if [[ -n $window_num ]]; then
+        printf '\e]51;["call","Tapi_Open",["%s",%s]]\a' "$escaped_path" "$window_num"
     else
         # The native drop command has no window argument and avoids emitting
         # invalid JSON when -w was not supplied.
-        printf '\e]51;["drop","%s"]\a' "$escaped_filename"
+        printf '\e]51;["drop","%s"]\a' "$escaped_path"
     fi
 }
 
-servername=${VIM_SERVERNAME:-}
-window=''
+server_name=${VIM_SERVERNAME:-}
+window_num=''
 
 while (($#)); do
     case $1 in
         -r)
             (($# >= 2)) || die 'option -r requires a server name'
-            servername=$2
+            server_name=$2
             shift 2
             ;;
         -w)
             (($# >= 2)) || die 'option -w requires a window number'
-            window=$2
+            window_num=$2
             shift 2
             ;;
         -w*)
-            window=${1#-w}
+            window_num=${1#-w}
             shift
             ;;
         -h|--help)
@@ -108,16 +108,16 @@ done
     exit 2
 }
 
-[[ -z $window || $window =~ ^[1-9][0-9]*$ ]] || die 'window must be a positive integer'
+[[ -z $window_num || $window_num =~ ^[1-9][0-9]*$ ]] || die 'window must be a positive integer'
 
 # -m makes a stable absolute path even when the file does not exist yet, which
 # lets Vim create it as usual.
-filename=$(realpath -m -- "$1") || die "cannot resolve path: $1"
+file_path=$(realpath -m -- "$1") || die "cannot resolve path: $1"
 
-if [[ -n $servername ]]; then
-    open_server "$servername" "$filename" "$window"
+if [[ -n $server_name ]]; then
+    open_server "$server_name" "$file_path" "$window_num"
 elif [[ -n ${VIM_TERMINAL:-} ]]; then
-    open_tapi "$filename" "$window"
+    open_tapi "$file_path" "$window_num"
 else
-    vim -- "$filename"
+    vim -- "$file_path"
 fi
