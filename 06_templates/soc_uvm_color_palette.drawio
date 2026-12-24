@@ -1,0 +1,344 @@
+<mxfile host="app.diagrams.net" version="24.7.17">
+  <diagram id="soc-uvm-color-palette" name="soc_uvm_color_palette">
+    <mxGraphModel dx="1600" dy="1000" grid="1" gridSize="10"
+      page="1" pageScale="1" pageWidth="1654" pageHeight="1169"
+      math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <mxCell id="title"
+          value="SoC UVM COLOR PALETTE"
+          style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=24;fontStyle=1;fontColor=#1F1F1F;"
+          vertex="1" parent="1">
+          <mxGeometry x="350" y="20" width="900" height="40" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="subtitle"
+          value="Dark = SoC / Full-chip | Medium = Subsystem | Light = IP"
+          style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=13;fontColor=#666666;"
+          vertex="1" parent="1">
+          <mxGeometry x="350" y="60" width="900" height="25" as="geometry"/>
+        </mxCell>
+
+        <!-- DUT / RTL -->
+        <mxCell id="hdr_dut"
+          value="DUT / RTL HIERARCHY"
+          style="rounded=0;whiteSpace=wrap;html=1;fillColor=#404040;strokeColor=#404040;fontColor=#FFFFFF;fontStyle=1;fontSize=15;align=center;verticalAlign=middle;"
+          vertex="1" parent="1">
+          <mxGeometry x="60" y="110" width="700" height="35" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="dut_soc"
+          value="SoC DUT&#xa;Dark Blue"
+          style="rounded=0;whiteSpace=wrap;html=1;fillColor=#9CC2E5;strokeColor=#1565C0;strokeWidth=3;fontColor=#0D47A1;fontStyle=1;fontSize=15;align=center;verticalAlign=middle;"
+          vertex="1" parent="1">
+          <mxGeometry x="90" y="165" width="190" height="65" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="dut_ss"
+          value="Subsystem DUT&#xa;Medium Blue"
+          style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DCEEFF;strokeColor=#1565C0;strokeWidth=2;fontColor=#0D47A1;fontStyle=1;fontSize=14;align=center;verticalAlign=middle;"
+          vertex="1" parent="1">
+          <mxGeometry x="315" y="165" width="190" height="65" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="dut_ip"
+          value="IP DUT&#xa;Light Blue"
+          style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EEF6FF;strokeColor=#5B9BD5;strokeWidth=2;fontColor=#0D47A1;fontStyle=1;fontSize=14;align=center;verticalAlign=middle;"
+          vertex="1" parent="1">
+          <mxGeometry x="540" y="165" width="190" height="65" as="geometry"/>
+        </mxCell>
+
+        <!-- UVM ENV -->
+        <mxCell id="hdr_uvm"
+          value="UVM ENVIRONMENT HIERARCHY"
+          style="rounded=0;whiteSpace=wrap;html=1;fillColor=#404040;strokeColor=#404040;fontColor=#FFFFFF;fontStyle=1;fontSize=15;align=center;verticalAlign=middle;"
+          vertex="1" parent="1">
+          <mxGeometry x="830" y="110" width="700" height="35" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="env_soc"
+          value="soc_env / fullchip_env&#xa;Dark Green"
+          style="rounded=0;whiteSpace=wrap;html=1;fillColor=#A9D18E;strokeColor=#2E7D32;strokeWidth=3;fontColor=#1B5E20;fontStyle=1;fontSize=15;align=center;verticalAlign=middle;"
+          vertex="1" parent="1">
+          <mxGeometry x="860" y="165" width="200" height="65" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="env_ss"
+          value="subsystem_env&#xa;Medium Green"
+          style="rounded=0;whiteSpace=wrap;html=1;fillColor=#D9EAD3;strokeColor=#558B2F;strokeWidth=2;fontColor=#33691E;fontStyle=1;fontSize=14;align=center;verticalAlign=middle;"
+          vertex="1" parent="1">
+          <mxGeometry x="1090" y="165" width="200" height="65" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="env_ip"
+          value="ip_env&#xa;Light Green"
+          style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F1F8E9;strokeColor=#7CB342;strokeWidth=2;fontColor=#33691E;fontStyle=1;fontSize=14;align=center;verticalAlign=middle;"
+          vertex="1" parent="1">
+          <mxGeometry x="1320" y="165" width="180" height="65" as="geometry"/>
+        </mxCell>
+
+        <!-- CONFIG -->
+        <mxCell id="hdr_cfg"
+          value="CONFIGURATION HIERARCHY"
+          style="rounded=0;whiteSpace=wrap;html=1;fillColor=#404040;strokeColor=#404040;fontColor=#FFFFFF;fontStyle=1;fontSize=15;align=center;verticalAlign=middle;"
+          vertex="1" parent="1">
+          <mxGeometry x="60" y="280" width="700" height="35" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="cfg_soc"
+          value="soc_env_cfg&#xa;Dark Purple"
+          style="rounded=0;whiteSpace=wrap;html=1;fillColor=#C9B5E8;strokeColor=#7E57C2;strokeWidth=3;fontColor=#4527A0;fontStyle=1;fontSize=14;align=center;verticalAlign=middle;"
+          vertex="1" parent="1">
+          <mxGeometry x="90" y="335" width="190" height="65" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="cfg_ss"
+          value="subsystem_cfg&#xa;Medium Purple"
+          style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EADCF8;strokeColor=#7E57C2;strokeWidth=2;fontColor=#4527A0;fontStyle=1;fontSize=14;align=center;verticalAlign=middle;"
+          vertex="1" parent="1">
+          <mxGeometry x="315" y="335" width="190" height="65" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="cfg_ip"
+          value="ip_cfg / agent_cfg&#xa;Light Purple"
+          style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F4ECFB;strokeColor=#A98BD4;strokeWidth=2;fontColor=#4527A0;fontStyle=1;fontSize=14;align=center;verticalAlign=middle;"
+          vertex="1" parent="1">
+          <mxGeometry x="540" y="335" width="190" height="65" as="geometry"/>
+        </mxCell>
+
+        <!-- TEST / SEQUENCE -->
+        <mxCell id="hdr_test"
+          value="TEST / SEQUENCE"
+          style="rounded=0;whiteSpace=wrap;html=1;fillColor=#404040;strokeColor=#404040;fontColor=#FFFFFF;fontStyle=1;fontSize=15;align=center;verticalAlign=middle;"
+          vertex="1" parent="1">
+          <mxGeometry x="830" y="280" width="700" height="35" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="test"
+          value="uvm_test / virtual sequence"
+          style="rounded=0;whiteSpace=wrap;html=1;fillColor=#70AD47;strokeColor=#2E7D32;strokeWidth=3;fontColor=#FFFFFF;fontStyle=1;fontSize=14;align=center;verticalAlign=middle;"
+          vertex="1" parent="1">
+          <mxGeometry x="860" y="335" width="210" height="65" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="sequence"
+          value="sequence"
+          style="rounded=0;whiteSpace=wrap;html=1;fillColor=#D9EAD3;strokeColor=#70AD47;strokeWidth=2;fontColor=#375623;fontStyle=1;fontSize=14;align=center;verticalAlign=middle;"
+          vertex="1" parent="1">
+          <mxGeometry x="1105" y="335" width="180" height="65" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="sequence_item"
+          value="sequence_item&#xa;transaction"
+          style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFF9E6;strokeColor=#BF9000;strokeWidth=2;fontColor=#7F6000;fontStyle=1;fontSize=13;align=center;verticalAlign=middle;"
+          vertex="1" parent="1">
+          <mxGeometry x="1320" y="335" width="180" height="65" as="geometry"/>
+        </mxCell>
+
+        <!-- AGENT -->
+        <mxCell id="hdr_agent"
+          value="UVM AGENT COMPONENTS"
+          style="rounded=0;whiteSpace=wrap;html=1;fillColor=#404040;strokeColor=#404040;fontColor=#FFFFFF;fontStyle=1;fontSize=15;align=center;verticalAlign=middle;"
+          vertex="1" parent="1">
+          <mxGeometry x="60" y="450" width="700" height="35" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="agent"
+          value="agent container"
+          style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#E69138;strokeWidth=3;fontColor=#A64B00;fontStyle=1;fontSize=14;align=center;verticalAlign=middle;"
+          vertex="1" parent="1">
+          <mxGeometry x="90" y="505" width="200" height="65" as="geometry"/>
+        </mxCell>
+
+        <!-- Same color for peer agent components -->
+        <mxCell id="sequencer"
+          value="sequencer"
+          style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FCE4D6;strokeColor=#C55A11;strokeWidth=2;fontColor=#843C0C;fontStyle=1;fontSize=13;align=center;verticalAlign=middle;"
+          vertex="1" parent="1">
+          <mxGeometry x="330" y="505" width="125" height="65" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="driver"
+          value="driver"
+          style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FCE4D6;strokeColor=#C55A11;strokeWidth=2;fontColor=#843C0C;fontStyle=1;fontSize=13;align=center;verticalAlign=middle;"
+          vertex="1" parent="1">
+          <mxGeometry x="485" y="505" width="125" height="65" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="monitor"
+          value="monitor"
+          style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FCE4D6;strokeColor=#C55A11;strokeWidth=2;fontColor=#843C0C;fontStyle=1;fontSize=13;align=center;verticalAlign=middle;"
+          vertex="1" parent="1">
+          <mxGeometry x="640" y="505" width="100" height="65" as="geometry"/>
+        </mxCell>
+
+        <!-- BOUND MODULE -->
+        <mxCell id="hdr_bound"
+          value="BOUND PROXY / SVA MODULE LAYER"
+          style="rounded=0;whiteSpace=wrap;html=1;fillColor=#404040;strokeColor=#404040;fontColor=#FFFFFF;fontStyle=1;fontSize=15;align=center;verticalAlign=middle;"
+          vertex="1" parent="1">
+          <mxGeometry x="830" y="450" width="700" height="35" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="bound_layer"
+          value="Bound Module Container"
+          style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FCE4EC;strokeColor=#AD1457;strokeWidth=3;fontColor=#880E4F;fontStyle=1;fontSize=14;align=center;verticalAlign=middle;"
+          vertex="1" parent="1">
+          <mxGeometry x="860" y="505" width="200" height="65" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="bound_proxy"
+          value="bound_proxy_module&#xa;UVM interaction proxy"
+          style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FCEFF3;strokeColor=#C2185B;strokeWidth=2;fontColor=#880E4F;fontStyle=1;fontSize=13;align=center;verticalAlign=middle;"
+          vertex="1" parent="1">
+          <mxGeometry x="1090" y="505" width="200" height="65" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="bound_sva"
+          value="bound_sva_module&#xa;assert / cover / observe"
+          style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FDE9E7;strokeColor=#C62828;strokeWidth=2;fontColor=#8E0000;fontStyle=1;fontSize=13;align=center;verticalAlign=middle;"
+          vertex="1" parent="1">
+          <mxGeometry x="1320" y="505" width="180" height="65" as="geometry"/>
+        </mxCell>
+
+        <!-- SUPPORT -->
+        <mxCell id="hdr_support"
+          value="SUPPORTING COMPONENTS"
+          style="rounded=0;whiteSpace=wrap;html=1;fillColor=#404040;strokeColor=#404040;fontColor=#FFFFFF;fontStyle=1;fontSize=15;align=center;verticalAlign=middle;"
+          vertex="1" parent="1">
+          <mxGeometry x="60" y="620" width="1470" height="35" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="vif"
+          value="bound_if / virtual interface"
+          style="rounded=0;whiteSpace=wrap;html=1;fillColor=#D9EAF7;strokeColor=#00796B;strokeWidth=2;fontColor=#004D40;fontStyle=1;fontSize=13;align=center;verticalAlign=middle;"
+          vertex="1" parent="1">
+          <mxGeometry x="90" y="675" width="210" height="60" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="analysis"
+          value="analysis_port"
+          style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F4CCCC;strokeColor=#CC0000;strokeWidth=2;fontColor=#990000;fontStyle=1;fontSize=13;align=center;verticalAlign=middle;"
+          vertex="1" parent="1">
+          <mxGeometry x="340" y="675" width="180" height="60" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="scoreboard"
+          value="scoreboard / RAL / ref model"
+          style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FCE4EC;strokeColor=#AD1457;strokeWidth=2;fontColor=#880E4F;fontStyle=1;fontSize=13;align=center;verticalAlign=middle;"
+          vertex="1" parent="1">
+          <mxGeometry x="560" y="675" width="250" height="60" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="coverage"
+          value="coverage / assertion / checker"
+          style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FDE9E7;strokeColor=#C62828;strokeWidth=2;fontColor=#8E0000;fontStyle=1;fontSize=13;align=center;verticalAlign=middle;"
+          vertex="1" parent="1">
+          <mxGeometry x="850" y="675" width="250" height="60" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="clk_rst"
+          value="clock / reset / power"
+          style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E7E6E6;strokeColor=#616161;strokeWidth=2;fontColor=#424242;fontStyle=1;fontSize=13;align=center;verticalAlign=middle;"
+          vertex="1" parent="1">
+          <mxGeometry x="1140" y="675" width="200" height="60" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="external"
+          value="external model&#xa;DDR / peripheral model"
+          style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFF4E5;strokeColor=#8D6E63;strokeWidth=2;fontColor=#5D4037;fontStyle=1;fontSize=13;align=center;verticalAlign=middle;"
+          vertex="1" parent="1">
+          <mxGeometry x="1380" y="675" width="130" height="60" as="geometry"/>
+        </mxCell>
+
+        <!-- AMBA CONNECTOR PALETTE -->
+        <mxCell id="hdr_amba"
+          value="AMBA PROTOCOL CONNECTOR PALETTE"
+          style="rounded=0;whiteSpace=wrap;html=1;fillColor=#404040;strokeColor=#404040;fontColor=#FFFFFF;fontStyle=1;fontSize=15;align=center;verticalAlign=middle;"
+          vertex="1" parent="1">
+          <mxGeometry x="60" y="790" width="1470" height="35" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="axi_line"
+          value="AXI4 / AXI4-Lite"
+          style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#1565C0;strokeWidth=4;endArrow=classic;endFill=1;fontColor=#0D47A1;fontStyle=1;fontSize=13;labelBackgroundColor=#FFFFFF;"
+          edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="100" y="875" as="sourcePoint"/>
+            <mxPoint x="370" y="875" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="axis_line"
+          value="AXI4-Stream"
+          style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#2E7D32;strokeWidth=4;endArrow=classic;endFill=1;fontColor=#1B5E20;fontStyle=1;fontSize=13;labelBackgroundColor=#FFFFFF;"
+          edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="470" y="875" as="sourcePoint"/>
+            <mxPoint x="740" y="875" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="ahb_line"
+          value="AHB / AHB-Lite"
+          style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#4472C4;strokeWidth=4;endArrow=classic;endFill=1;fontColor=#1F4E79;fontStyle=1;fontSize=13;labelBackgroundColor=#FFFFFF;"
+          edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="840" y="875" as="sourcePoint"/>
+            <mxPoint x="1110" y="875" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="apb_line"
+          value="APB"
+          style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#7E57C2;strokeWidth=4;endArrow=classic;endFill=1;fontColor=#4527A0;fontStyle=1;fontSize=13;labelBackgroundColor=#FFFFFF;"
+          edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1210" y="875" as="sourcePoint"/>
+            <mxPoint x="1480" y="875" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="ace_line"
+          value="ACE / CHI"
+          style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#AD1457;strokeWidth=4;endArrow=classic;endFill=1;fontColor=#880E4F;fontStyle=1;fontSize=13;labelBackgroundColor=#FFFFFF;"
+          edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="100" y="950" as="sourcePoint"/>
+            <mxPoint x="370" y="950" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="axi_write_line"
+          value="AXI Write : AW + W"
+          style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#C55A11;strokeWidth=4;endArrow=classic;endFill=1;fontColor=#843C0C;fontStyle=1;fontSize=13;labelBackgroundColor=#FFFFFF;"
+          edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="470" y="950" as="sourcePoint"/>
+            <mxPoint x="740" y="950" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="axi_read_line"
+          value="AXI Read : AR + R"
+          style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#0070C0;strokeWidth=4;dashed=1;dashPattern=8 8;endArrow=classic;endFill=1;fontColor=#004C8C;fontStyle=1;fontSize=13;labelBackgroundColor=#FFFFFF;"
+          edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="840" y="950" as="sourcePoint"/>
+            <mxPoint x="1110" y="950" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="footer"
+          value="Connector conventions: Solid blue = DUT RTL | Solid green = UVM containment | Dashed purple = config flow | Dashed cyan = virtual interface | Dotted pink = analysis transaction | Dashed pink = bind / observe"
+          style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FAFAFA;strokeColor=#BDBDBD;strokeWidth=1;fontColor=#333333;fontSize=11;align=center;verticalAlign=middle;"
+          vertex="1" parent="1">
+          <mxGeometry x="100" y="1030" width="1420" height="40" as="geometry"/>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

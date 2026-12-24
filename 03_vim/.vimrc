@@ -239,8 +239,6 @@ nnoremap <silent> <F3> :q!<CR>
 nnoremap <silent> <F4> :BTags<CR>
 nnoremap <silent> <c-t> :call OpenHorizontalTerminal()<CR>
 nnoremap <silent> <s-t> :call OpenVerticalTerminal()<CR>
-nnoremap <silent> <F5> :FloatermToggle<CR>
-tnoremap <silent> <F5> <C-\><C-n>:FloatermToggle<CR>
 nnoremap <F7> :echo expand('%:p')<CR>
 nnoremap <silent> <F8> :let _s=@/<bar>:%s/\s\+$//e<bar>:let @/=_s<bar><CR>
 nnoremap <silent> <F9>  <ESC>:TlistToggle<CR>
@@ -314,7 +312,6 @@ tnoremap <silent> <leader>j  <C-w>j
 tnoremap <silent> <leader>h  <C-w>h
 tnoremap <silent> <leader>k  <C-w>k
 tnoremap <silent> <leader>l  <C-w>l
-map <Leader>y <Plug>(operator-poweryank-osc52)
 
 nnoremap <silent> sh :<C-u>call <SID>JumpWithWrap('h', 'l')<CR>
 nnoremap <silent> sj :<C-u>call <SID>JumpWithWrap('j', 'k')<CR>

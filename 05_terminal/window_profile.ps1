@@ -1,31 +1,41 @@
-  function Copy-FromServer {
-      param(
-          [Parameter(Mandatory)]
-          [string]$RemotePath
-      )
+$remoteServer = '' # Set to user@host in the local PowerShell profile.
+$remoteHome = '.'  # Remote home directory; change only when needed.
 
-      $server = "thinhl@den-glogxp-0036.amperecomputing.com"
-      scp -r "${server}:$RemotePath" .
+function Get-RemoteServer {
+  if ([string]::IsNullOrWhiteSpace($script:remoteServer)) {
+    throw 'Set $remoteServer to user@host in your local PowerShell profile first.'
   }
+  return $script:remoteServer
+}
 
-  Set-Alias copy_from_server Copy-FromServer
+function Copy-FromServer {
+  param(
+    [Parameter(Mandatory)]
+    [string]$RemotePath
+  )
 
-  
-  function Copy-ToServer {
-      param(
-          [Parameter(Mandatory)]
-          [string]$LocalPath,
+  $server = Get-RemoteServer
+  scp -r "${server}:$RemotePath" .
+}
 
-          [string]$RemoteDirectory = "/home/thinhl/"
-      )
+Set-Alias copyfromserver Copy-FromServer
 
-      $server = "thinhl@den-glogxp-0036.amperecomputing.com"
-      scp $LocalPath "${server}:$RemoteDirectory/"
-  }
+function Copy-ToServer {
+  param(
+    [Parameter(Mandatory)]
+    [string]$LocalPath,
 
-  Set-Alias copy_to_server Copy-ToServer
+    [string]$RemoteDirectory = $script:remoteHome
+  )
 
-  function Connect-Server {
-    ssh thinhl@den-glogxp-0036.amperecomputing.com -X
-  }
-  Set-Alias connect_server Connect-Server
+  $server = Get-RemoteServer
+  scp "$LocalPath" "${server}:$RemoteDirectory"
+}
+
+Set-Alias copytoserver Copy-ToServer
+
+function Connect-Server {
+  ssh (Get-RemoteServer) -X
+}
+
+Set-Alias connectserver Connect-Server

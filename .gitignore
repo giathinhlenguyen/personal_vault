@@ -1,0 +1,9 @@
+# Editor and Python artifacts
+*.swp
+*.swo
+*~
+__pycache__/
+*.py[cod]
+
+# Generated ctags database
+tags

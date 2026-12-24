@@ -8,7 +8,7 @@ tools_home=${TOOLS_HOME:-"$base_home/01_tools"}
 scripts_home=${SCRIPTS_HOME:-"$base_home/02_scripts"}
 scratch_home=${SCRATCH_HOME:-"$base_home/03_scratch"}
 downloads_home=${DOWNLOADS_HOME:-"$base_home/04_downloads"}
-tools=(screen git vim bash_completion ctags fzf ripgrep python rust go eza tree fd tmux)
+tools=(screen git vim bash_completion ctags fzf ripgrep python rust go verible shellcheck eza fd tmux)
 
 mkdir -p \
   "$projects_home" \

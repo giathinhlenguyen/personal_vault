@@ -1,8 +1,5 @@
 # ~/.bashrc — personal, portable Bash configuration
 
-# Run the rest only in interactive shells.
-[[ $- == *i* ]] || return
-
 # ---------------------------------------------------------------------------
 # Environment variables — Bash is the only owner of these values.
 # ---------------------------------------------------------------------------
@@ -59,11 +56,16 @@ path_prepend "$TOOLS_HOME/ripgrep/bin"
 path_prepend "$TOOLS_HOME/python/bin"
 path_prepend "$CARGO_HOME/bin"
 path_prepend "$TOOLS_HOME/go/bin"
+path_prepend "$TOOLS_HOME/verible/bin"
+path_prepend "$TOOLS_HOME/shellcheck/bin"
 path_prepend "$TOOLS_HOME/eza/bin"
-path_prepend "$TOOLS_HOME/tree/bin"
 path_prepend "$TOOLS_HOME/fd/bin"
 path_prepend "$TOOLS_HOME/tmux/bin"
 export PATH
+
+# Keep user-local tools and the company environment available to batch shells.
+# The settings below apply only to interactive sessions.
+[[ $- == *i* ]] || return
 
 # ---------------------------------------------------------------------------
 # Shell behaviour and optional integrations
@@ -199,15 +201,15 @@ main()           { z "$(vl printenv VL_PROJECT_ROOT)"; }
 tt() {
   if  test -d "$1"; then
     if [[ $1 == *"run"*"dir"* ]]; then
-      /bin/tree -I '*flex*|run.log.*' -fL 1 --dirsfirst $1
+      tree -I '*flex*|run.log.*' -fL 1 --dirsfirst "$1"
     else
-      /bin/tree -I '*flex*|run.log.*' -fL 3 --dirsfirst $1
+      tree -I '*flex*|run.log.*' -fL 3 --dirsfirst "$1"
     fi
   else
     if [[ $(dirname $1) == *"run"*"dir"* ]]; then
-      /bin/tree -I '*flex*|run.log.*' -fL 1 --dirsfirst $(dirname $1)
+      tree -I '*flex*|run.log.*' -fL 1 --dirsfirst "$(dirname "$1")"
     else
-      /bin/tree -I '*flex*|run.log.*' -fL 3 --dirsfirst $(dirname $1)
+      tree -I '*flex*|run.log.*' -fL 3 --dirsfirst "$(dirname "$1")"
     fi
   fi
 
@@ -252,8 +254,7 @@ gwc()                   { grep -niE --color=always $@; }
 gz()                    { tar -xvf $@; }
 libtree()               { libtree -p $@; }
 mem()                   { du -sh $@; }
-py()                    { python3 $@; }
-tree()                  { /bin/tree -f $@; }
+py()                    { python3 "$@"; }
 
 alias cc="cd - && ll"
 alias gr="rg --glob !tags --no-heading"

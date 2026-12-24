@@ -10,6 +10,14 @@ cyan='\033[0;36m'
 # Clear the color after that
 clear='\033[0m'
 
+pickList() {
+  if command -v eza >/dev/null 2>&1; then
+    eza --icons --color=always --sort=Name --group-directories-first -lg "$1"
+  else
+    command ls -la -- "$1"
+  fi
+}
+
 
 if [[ $(pwd) == *"dv/lib/Subsystems"* && $(pwd) != *"dpi/ete_checker"* ]]; then
   if [[ "$is_git" == 1  ]]; then
@@ -40,7 +48,7 @@ fi
 #fi
 
 
-picker_output=$(find . | fzf --expect enter,ctrl-v,ctrl-f --reverse --height 80% --preview 'eza --icons --grid --classify --color=always --sort=Name --group-directories-first -TL=1 $(dirname {})' --preview-window=right:40% --height 80%)
+picker_output=$(find . | fzf --expect enter,ctrl-v,ctrl-f --reverse --height 80% --preview 'if command -v eza >/dev/null 2>&1; then eza --icons --grid --classify --color=always --sort=Name --group-directories-first -TL=1 "$(dirname {})"; else command ls -la -- "$(dirname {})"; fi' --preview-window=right:40% --height 80%)
 key_name=$(echo "$picker_output" | awk '{print $1;}')
 selected_path=$(echo "$picker_output" | awk '{print $2;}')
 file_name=$(basename "$selected_path")
@@ -49,20 +57,20 @@ case "$key_name" in
   enter)
     if [ -d "$selected_path" ]; then
       cd "$selected_path"
-      exa --icons --color=always --sort=Name --group-directories-first -lg
+      pickList "$selected_path"
     else
       cd "$parent_dir"
-      exa --icons --color=always --sort=Name --group-directories-first -lg | grep --color=always -e "^" -e "$file_name"
+      pickList "$parent_dir" | grep --color=always -e "^" -e "$file_name"
       openVim "$file_name"
     fi
   ;;
   ctrl-f)
     if [ -d "$selected_path" ]; then
       cd "$selected_path"
-      exa --icons --color=always --sort=Name --group-directories-first -lg
+      pickList "$selected_path"
     else 
       cd "$parent_dir"
-      exa --icons --color=always --sort=Name --group-directories-first -lg | grep --color=always -e "^" -e "$file_name"
+      pickList "$parent_dir" | grep --color=always -e "^" -e "$file_name"
     fi
   ;;
   ctrl-v)

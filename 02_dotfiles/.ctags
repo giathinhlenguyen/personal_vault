@@ -5,7 +5,7 @@
 --regex-verilog_systemverilog=/^[ \t]*interface[ ]*([a-zA-Z_0-9]+)/\1/i,interface/
 --regex-verilog_systemverilog=/^[ \t]*package[ ]*([a-zA-Z_0-9]+)/\1/k,package/
 --regex-verilog_systemverilog=/^[ \t]*typedef[ ]+.*[ ]+([a-zA-Z_0-9]+)[ ]*;/\1/e,typedef/
---regex-verilog_systemverilog=/^[ \t]*·define[ ]+([a-zA-Z_0-9]+)/\1/d,define/
+--regex-verilog_systemverilog=/^[ \t]*`define[ ]+([a-zA-Z_0-9]+)/\1/d,define/
 --regex-verilog_systemverilog=/^[ \t]*(extern)?[ \t]*(virtual)?[ \t]*(protected)?[ \t]*class[ \t]*([a-zA-Z_0-9]+)/\4/c,class/
 --regex-verilog_systemverilog=/^[ \t]*(extern)?[ \t]*(virtual)?[ \t]*(protected)?[ \t]*(local)?[ \t]*task[ \t]*.*[ \t]+([a-zA-Z_0-9]+)[\t]*[(;]/\5/t,task/
 --regex-verilog_systemverilog=/^[ \t]*(extern)?[ \t]*(virtual)?[ \t]*(protected)?[ \t]*function[ \t]*.*[ \t]+([a-zA-Z_0-9]+)[ \t]*[(;]/\4/f,function/
