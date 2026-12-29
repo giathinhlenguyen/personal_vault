@@ -14,6 +14,7 @@ The vault includes:
 - Vim configuration: Vundle, SystemVerilog highlighting, ctags/Taglist, file
   search, folding, and custom syntax for trace/transcript logs.
 - Windows Terminal and PowerShell profile configuration.
+- VS Code/VSCodeVim configuration and SystemVerilog snippets.
 - A few helpers, including <code>04_scripts/split_sv_classes.py</code> and
   <code>04_scripts/vim_open.sh</code> for opening files through Vim.
 
@@ -37,10 +38,22 @@ private keys, licenses, or credentials in this vault.
 
 Top-level directories are numbered in setup order: <code>01_bash</code>,
 <code>02_dotfiles</code>, <code>03_vim</code>, <code>04_scripts</code>,
-<code>05_terminal</code>, and <code>06_templates</code>. Required Vim runtime
+<code>05_terminal</code>, <code>06_templates</code>, and
+<code>07_vscode</code>. Required Vim runtime
 directories below <code>.vim</code>, including <code>syntax</code>,
 <code>ftplugin</code>, and <code>after</code>, are not numbered because Vim
 loads them by their standard names.
+
+If you use VS Code alongside Vim, see
+[07_vscode/README.md](07_vscode/README.md) to port the common editing shortcuts
+from <code>.vimrc</code> through VSCodeVim.
+
+## SoC DV handbooks
+
+[handbooks/00_overview.md](handbooks/00_overview.md) collects 11 neutral
+templates and checklists for test planning, HW/SW co-verification, UVM SoC,
+connectivity, multi-core, power, stimulus, closure, and platform handoff.
+Copy a template into project documentation before adding internal information.
 
 ## 0. Clone the vault
 
@@ -189,8 +202,6 @@ Additional tools:
   SystemVerilog formatter/linter; it does not replace the official project lint.
 - [ShellCheck](https://github.com/koalaman/shellcheck) — checks Bash helpers
   before they enter daily workflow.
-- [tmux](https://github.com/tmux/tmux) — optional; it does not replace GNU
-  Screen in the default workflow.
 
 ### Build core tools from Git
 
@@ -461,6 +472,11 @@ These are manual copy operations, not an installer. <code>cp -a</code> retains
 the executable bit of shell helpers. Open a new shell or run
 <code>source ~/.bashrc</code> after copying.
 
+<code>~/.bashrc</code> owns environment variables, <code>PATH</code>, history,
+functions, and aliases. <code>~/.inputrc</code> is the single source for
+Readline completion and key bindings; do not duplicate equivalent
+<code>bind</code> commands in <code>.bashrc</code>.
+
 Vim plugins are managed by Vundle. Only after <code>.vimrc</code> is present at
 <code>~/.vimrc</code>, install Vundle and run <code>:PluginInstall</code>:
 
@@ -629,9 +645,8 @@ selectively instead of overwriting a file created by a newer SumatraPDF version.
 - <code>04_scripts/split_sv_classes.py</code> writes files named after classes.
   Use <code>-o</code> with a new output directory to avoid overwriting source;
   it is a text/regex helper, not a complete SystemVerilog parser.
-- <code>.screenrc</code> is the configuration for GNU Screen, the vault's
-  preferred terminal multiplexer; use tmux only when deliberately selecting an
-  alternative workflow.
+- <code>.screenrc</code> is the configuration for GNU Screen, the vault's sole
+  terminal multiplexer.
 - <code>04_scripts/sv_lint.py</code> is a text/regex linter based on the
   [lowRISC Verilog Coding Style](https://github.com/lowRISC/style-guides/blob/master/VerilogCodingStyle.md).
   It checks ASCII/LF, 100 columns, tabs, trailing whitespace, indentation,

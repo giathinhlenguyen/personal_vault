@@ -14,6 +14,7 @@ Vault có:
 - Cấu hình Vim: Vundle, SystemVerilog highlighting, ctags/Taglist, tìm file,
   folding, và syntax riêng cho trace/transcript log.
 - Cấu hình Windows Terminal và PowerShell profile.
+- Cấu hình VS Code/VSCodeVim và snippet SystemVerilog.
 - Một số helper, gồm `04_scripts/split_sv_classes.py` và
   `04_scripts/vim_open.sh` để mở file qua Vim.
 
@@ -32,9 +33,21 @@ license và project flow thủ công theo hướng dẫn của dự án/công ty
 token, SSH private key, license hoặc thông tin đăng nhập vào vault.
 
 Các thư mục cấp gốc được đánh số theo thứ tự setup: `01_bash`,
-`02_dotfiles`, `03_vim`, `04_scripts`, `05_terminal`, `06_templates`.
+`02_dotfiles`, `03_vim`, `04_scripts`, `05_terminal`, `06_templates`,
+`07_vscode`.
 Thư mục runtime bắt buộc của Vim bên dưới `.vim` như `syntax`, `ftplugin` và
 `after` không được đánh số, vì Vim nạp chúng theo đúng tên chuẩn đó.
+
+Nếu dùng VS Code song song với Vim, xem
+[07_vscode/README.md](07_vscode/README.md) để chuyển các shortcut chỉnh sửa
+phổ biến từ `.vimrc` bằng VSCodeVim.
+
+## SoC DV handbooks
+
+[handbooks/00_overview.md](handbooks/00_overview.md) tập hợp 11 template/checklist
+cho testplan, HW/SW co-verification, UVM SoC, connectivity, multi-core, power,
+stimulus, closure và platform handoff. Các file này là tài liệu trung tính;
+copy chúng vào project documentation trước khi điền thông tin nội bộ.
 
 ## 0. Clone vault
 
@@ -168,8 +181,6 @@ Tool bổ sung:
   SystemVerilog tùy chọn; không thay thế lint chính thức của dự án.
 - [ShellCheck](https://github.com/koalaman/shellcheck) — kiểm tra helper Bash
   trước khi đưa vào workflow hằng ngày.
-- [tmux](https://github.com/tmux/tmux) — tùy chọn, không thay thế GNU Screen
-  trong workflow mặc định.
 
 ### Build các tool cốt lõi từ Git
 
@@ -425,6 +436,10 @@ Lệnh trên là thao tác copy thủ công, không phải installer. `cp -a` gi
 thực thi của helper shell script. Mở shell mới hoặc chạy `source ~/.bashrc` sau
 khi chép xong.
 
+`~/.bashrc` chỉ giữ biến môi trường, `PATH`, history, function và alias.
+`~/.inputrc` là nơi duy nhất giữ Readline completion và key binding; không
+thêm lại các lệnh `bind` tương đương vào `.bashrc`.
+
 Vim plugin được quản lý bởi Vundle. Chỉ sau khi `.vimrc` đã ở `~/.vimrc`, cài
 Vundle rồi chạy `:PluginInstall`:
 
@@ -580,8 +595,8 @@ phiên bản SumatraPDF mới tạo.
 - `04_scripts/split_sv_classes.py` ghi file theo tên class. Dùng
   `-o` với output directory mới để tránh ghi đè source; đây là helper dựa trên
   text/regex, không phải SystemVerilog parser đầy đủ.
-- `.screenrc` là cấu hình cho GNU Screen, terminal multiplexer ưu tiên của vault;
-  chỉ dùng tmux khi bạn chủ động chọn workflow thay thế.
+- `.screenrc` là cấu hình cho GNU Screen, terminal multiplexer duy nhất của
+  vault.
 - `04_scripts/sv_lint.py` là linter text/regex theo
   [lowRISC Verilog Coding Style](https://github.com/lowRISC/style-guides/blob/master/VerilogCodingStyle.md).
   Nó kiểm tra ASCII/LF, 100 ký tự, tab, trailing whitespace, indent, macro,

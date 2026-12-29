@@ -1,34 +1,45 @@
-# GNU Readline configuration for Bash and other readline clients.
-set editing-mode emacs
+# GNU Readline configuration. Bash exports INPUTRC from ~/.bashrc.
+
+# ---------------------------------------------------------------------------
+# Readline behaviour and completion display.
+# ---------------------------------------------------------------------------
+set editing-mode vi
+set enable-bracketed-paste on
 set match-hidden-files off
 set page-completions off
 set completion-query-items 350
 set completion-ignore-case on
 set colored-stats on
-set enable-bracketed-paste on
-set history-size -1
-set menu-complete-display-prefix on
 set colored-completion-prefix on
+set menu-complete-display-prefix on
 set show-all-if-ambiguous on
 
-# Completion and history navigation.
-TAB: menu-complete
-"\C-k": history-search-backward
-"\C-j": history-search-forward
-"\e[A": history-search-backward
-"\e[B": history-search-forward
-"\e[C": forward-char
-"\e[D": backward-char
-"\C-xf": glob-complete-word
-"\C-x*": glob-expand-word
-"\C-xg": glob-list-expansions
-"\e[1;3D": backward-word
-"\e[1;3C": forward-word
-"\e[5D": backward-word
-"\e[5C": forward-word
+# Bash owns history size through HISTSIZE and HISTFILESIZE in ~/.bashrc.
 
-# Insert commands into the prompt; Bash expands $USER when they are executed.
-"\C-f": "source \"$SCRIPTS_HOME/pick_file.sh\"\r"
-"zz": "cd .. && listDir\r"
-"\C-l": "clear && listDir\r"
-"\C-h": "goWork && clear && listDir\r"
+# ---------------------------------------------------------------------------
+# Bash-only vi key bindings and prompt macros. Git Bash exposes vi keymaps as
+# aliases, so these bindings intentionally work in both vi states.
+# ---------------------------------------------------------------------------
+$if Bash
+  set keymap vi
+
+  # Completion, history, and cursor movement while entering a command.
+  TAB: menu-complete
+  "\C-k": history-search-backward
+  "\C-j": history-search-forward
+  "\e[A": history-search-backward
+  "\e[B": history-search-forward
+  "\e[C": forward-char
+  "\e[D": backward-char
+  "\C-xf": glob-complete-word
+  "\C-x*": glob-expand-word
+  "\C-xg": glob-list-expansions
+  "\e[1;3D": backward-word
+  "\e[1;3C": forward-word
+  "\e[5D": backward-word
+  "\e[5C": forward-word
+  "\C-f": "source \"$SCRIPTS_HOME/pick_file.sh\"\r"
+
+  # Directory shortcut retained from the prior personal configuration.
+  "zz": "cd .. && listDir\r"
+$endif
